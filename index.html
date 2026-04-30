@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>五子棋</title>
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="play-area" aria-label="五子棋棋盘">
+        <div class="board-frame">
+          <canvas id="board" width="1440" height="1440" aria-label="可交互五子棋棋盘"></canvas>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="brand-block">
+          <p class="eyebrow">Gomoku</p>
+          <h1>五子棋</h1>
+          <div id="status" class="status-card" aria-live="polite">
+            <span class="turn-dot black"></span>
+            <span>黑棋先手</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="segmented" role="radiogroup" aria-label="游戏模式">
+            <button class="segment active" type="button" data-mode="ai" aria-pressed="true">人机</button>
+            <button class="segment" type="button" data-mode="local" aria-pressed="false">双人</button>
+          </div>
+          <label class="select-row" for="difficulty">
+            <span>难度</span>
+            <select id="difficulty">
+              <option value="easy">轻松</option>
+              <option value="normal" selected>标准</option>
+              <option value="hard">进阶</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="score-grid" aria-label="比分">
+          <div>
+            <span class="score-label">黑棋</span>
+            <strong id="blackScore">0</strong>
+          </div>
+          <div>
+            <span class="score-label">白棋</span>
+            <strong id="whiteScore">0</strong>
+          </div>
+          <div>
+            <span class="score-label">步数</span>
+            <strong id="moveCount">0</strong>
+          </div>
+        </div>
+
+        <div class="actions" aria-label="棋局操作">
+          <button id="undoBtn" class="tool-button" type="button">
+            <span class="button-icon" aria-hidden="true">↶</span>
+            悔棋
+          </button>
+          <button id="restartBtn" class="tool-button primary" type="button">
+            <span class="button-icon" aria-hidden="true">⟲</span>
+            新局
+          </button>
+        </div>
+
+        <div class="history-wrap">
+          <div class="panel-title">
+            <span>落子记录</span>
+            <button id="hintBtn" class="mini-button" type="button">提示</button>
+          </div>
+          <ol id="history" class="history-list" aria-label="落子记录"></ol>
+        </div>
+      </aside>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="resultModal" class="result-modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+      <div class="modal-backdrop"></div>
+      <section class="modal-card">
+        <div id="fireworks" class="fireworks" aria-hidden="true"></div>
+        <p id="resultKicker" class="result-kicker">本局结束</p>
+        <h2 id="resultTitle">胜负已分</h2>
+        <p id="resultMessage" class="result-message"></p>
+        <div class="modal-actions">
+          <button id="closeResultBtn" class="tool-button" type="button">继续查看</button>
+          <button id="newRoundBtn" class="tool-button primary" type="button">再来一局</button>
+        </div>
+      </section>
+    </div>
+    <script src="app.js?v=4"></script>
+  </body>
+</html>
